@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+<h3 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+
+    <!-- Users -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5>Total Users</h5>
+                <h2>{{ total_users }}</h2>
+                <a href="{% url 'user_management' %}" class="btn btn-primary btn-sm mt-2">
+                    Manage Users
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5>Appointments</h5>
+                <h2>{{ appointments_count }}</h2>
+                <a href="{% url 'admin_appointments' %}" class="btn btn-success btn-sm mt-2">
+                    Manage Appointments
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facilities -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5>Facilities</h5>
+                <h2>{{ facilities_count }}</h2>
+                <a href="{% url 'facility_list' %}" class="btn btn-warning btn-sm mt-2">
+                    Manage Facilities
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+{% endblock %}

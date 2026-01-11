@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Appointment Management</h2>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.patient.user.username }}</td>
+                <td>{{ a.doctor.user.username }}</td>
+                <td>{{ a.department }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.time }}</td>
+                <td>
+                    <span class="badge 
+                        {% if a.status == 'Confirmed' %}bg-success
+                        {% elif a.status == 'Pending' %}bg-warning
+                        {% elif a.status == 'Cancelled' %}bg-danger
+                        {% else %}bg-secondary{% endif %}">
+                        {{ a.status }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{% url 'update_appointment' a.id %}" class="btn btn-sm btn-primary">
+                        Update
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No appointments found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

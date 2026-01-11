@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4 text-center">Facility Management</h3>
+
+<div class="row">
+    {% for facility in facilities %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ facility.name }}</h5>
+                <p class="text-muted">{{ facility.location }}</p>
+                <p class="card-text">{{ facility.description|truncatechars:100 }}</p>
+                <a href="{% url 'facility_detail' facility.id %}" class="btn btn-primary btn-sm">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

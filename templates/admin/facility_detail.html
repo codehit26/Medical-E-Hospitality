@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+  <!-- Facility Header -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="fw-bold mb-1">{{ facility.name }}</h2>
+      <p class="text-muted mb-1">
+        <i class="bi bi-geo-alt-fill"></i> {{ facility.location }}
+      </p>
+      <p class="mb-0">{{ facility.description }}</p>
+    </div>
+  </div>
+
+  <!-- Departments Section -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Departments</h5>
+    </div>
+
+    <div class="card-body">
+
+      {% for dept in facility.departments.all %}
+      <div class="card mb-3 border-start border-4 border-primary shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-semibold">{{ dept.name }}</h5>
+          <p class="text-muted">{{ dept.description }}</p>
+
+          <strong>Resources</strong>
+
+          <ul class="list-group list-group-flush mt-2">
+            {% for res in dept.resources.all %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>{{ res.name }}</span>
+              <span>
+                <span class="badge bg-primary me-2">
+                  {{ res.quantity }}
+                </span>
+                <span class="badge
+                  {% if res.status == 'Available' %}
+                    bg-success
+                  {% elif res.status == 'Unavailable' %}
+                    bg-danger
+                  {% else %}
+                    bg-secondary
+                  {% endif %}
+                ">
+                  {{ res.status }}
+                </span>
+              </span>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted">
+              No resources
+            </li>
+            {% endfor %}
+          </ul>
+
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted text-center mb-0">
+        No departments added.
+      </p>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+    <h3 class="mb-4">Patients</h3>
+
+    <table class="table table-hover">
+        <tr class="table-primary">
+            <th>Name</th>
+            <th>Age</th>
+            <th>Action</th>
+        </tr>
+
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.user.username }}</td>
+            <td>{{ patient.age }}</td>
+            <td>
+                <a href="{% url 'patient_records' patient.id %}"
+                   class="btn btn-info btn-sm">
+                    View Records
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

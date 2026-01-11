@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+    <h3 class="mb-4">Doctor Appointment Schedule</h3>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-primary">
+            <tr>
+                <th>Patient Name</th>
+                <th>Age</th>
+                <th>Appointment Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app in appointments %}
+            <tr>
+                <td>{{ app.patient.user.username }}</td>
+                <td>{{ app.patient.age }}</td>
+                <td>{{ app.date }}</td>
+                <td>{{ app.time }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No scheduled appointments
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

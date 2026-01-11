@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <p class="text-primary fw-semibold">COMMITTED TO SUCCESS</p>
+                <h1 class="display-5 fw-bold">
+                    WE CARE ABOUT <br>
+                    <span class="text-primary">YOUR HEALTH</span>
+                </h1>
+
+                {% if user.is_authenticated and user.patient %}
+                <a href="{% url 'book_appointment' %}"
+                class="btn btn-primary btn-lg btn-hover">
+                    <i class="bi bi-calendar-check me-2"></i>
+                    Book Appointment 
+                </a>
+
+                {% else %}
+                    <a href="{% url 'login' %}?next={% url 'book_appointment' %}" class="btn btn-primary btn-lg btn-hover">
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Book Appointment 
+                    </a>
+                {% endif %}
+
+            </div>
+
+            
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100%;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Push content below fixed navbar */
+body {
+    padding-top: 70px; /* navbar height */
+}
+
+/* Page content */
+.page-content {
+    margin: 0;
+    padding: 0; /* IMPORTANT: remove gap */
+}
+
+/* Hero section (background image) */
+.hero {
+    height: calc(100vh - 70px); /* navbar height */
+    background-image: url("../images/doctor.jpg");
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+}
+
+.dashboard-card {
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

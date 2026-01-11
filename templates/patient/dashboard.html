@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<div class="container mt-5">
+    <h3 class="mb-4">Patient Dashboard</h3>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>My Profile</h5>
+                <a href="{% url 'patient_profile' %}"
+                   class="btn btn-primary btn-sm mt-2">
+                   Update Profile
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>Book Appointment</h5>
+                <a href="{% url 'book_appointment' %}" class="btn btn-primary btn-sm mt-2">Book</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>My Appointments</h5>
+                <a href="{% url 'patient_appointments' %}" class="btn btn-primary btn-sm mt-2">View</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>Medical History</h5>
+                <a href="{% url 'medical_history' %}" class="btn btn-primary btn-sm mt-2">View</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>Billing & Payments</h5>
+                <a href="{% url 'billing' %}" class="btn btn-primary btn-sm mt-2">Billing</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>Health Resources</h5>
+                <a href="{% url 'health_resources' %}" class="btn btn-primary btn-sm mt-2">Read</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

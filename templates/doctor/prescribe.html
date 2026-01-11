@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+    <h3 class="mb-4">E-Prescription</h3>
+
+    <div class="card shadow p-4">
+        <p><strong>Patient:</strong> {{ appointment.patient.user.username }}</p>
+
+        {% if warning %}
+        <div class="alert alert-warning">
+            {{ warning }}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <textarea name="medicines" class="form-control mb-3"
+                placeholder="Medicines" required></textarea>
+
+            <textarea name="notes" class="form-control mb-3"
+                placeholder="Notes"></textarea>
+
+            <button class="btn btn-primary">
+                Submit & Send to Pharmacy
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

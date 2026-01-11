@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+
+    <h3 class="mb-3">Patient Record</h3>
+
+    <!-- ================= PATIENT RECORD ================= -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Patient Information</h5>
+            <p><strong>Name:</strong> {{ patient.user.username }}</p>
+            <p><strong>Age:</strong> {{ patient.age }}</p>
+        </div>
+    </div>
+
+    <!-- ================= MEDICAL HISTORY ================= -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Medical History</h5>
+
+            {% for app in appointments %}
+                <p class="mb-1">
+                    📅 <strong>{{ app.date }}</strong> at {{ app.time }}
+                </p>
+            {% empty %}
+                <p class="text-muted">No medical history available</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ================= TREATMENT PLANS ================= -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Treatment Plans</h5>
+
+            {% for p in prescriptions %}
+                <div class="border rounded p-3 mb-2">
+                    <p><strong>Medicines:</strong> {{ p.medicines }}</p>
+                    <p><strong>Doctor Notes:</strong> {{ p.notes }}</p>
+                </div>
+            {% empty %}
+                <p class="text-muted">No treatment plans prescribed</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

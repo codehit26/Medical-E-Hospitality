@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+  <h4>Update User</h4>
+
+  <div class="card shadow-sm mt-3">
+    <div class="card-body">
+
+      <form method="post">
+        {% csrf_token %}
+
+        <p><strong>Username:</strong> {{ profile.user.username }}</p>
+
+        <div class="mb-3">
+          <label class="form-label">Role</label>
+          <select name="role" class="form-select">
+            {% for key, val in profile.ROLE_CHOICES %}
+              <option value="{{ key }}" {% if profile.role == key %}selected{% endif %}>
+                {{ val }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" name="is_active"
+                 {% if profile.is_active %}checked{% endif %}>
+          <label class="form-check-label">Active</label>
+        </div>
+
+        <button class="btn btn-success">Save Changes</button>
+        <a href="{% url 'user_management' %}" class="btn btn-secondary">Cancel</a>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h3>My Appointments</h3>
+
+    <table class="table table-bordered mt-3">
+        <tr class="table-primary">
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for app in appointments %}
+        <tr>
+            <td>{{ app.doctor.user.username }}</td>
+            <td>{{ app.date }}</td>
+            <td>{{ app.time }}</td>
+            <td>{{ app.status }}</td>
+            <td>
+                {% if app.status == "Pending" or app.status == "Confirmed" %}
+                    <a href="{% url 'reschedule_appointment' app.id %}" class="btn btn-warning btn-sm">Reschedule</a>
+                    <a href="{% url 'cancel_appointment' app.id %}" class="btn btn-danger btn-sm">Cancel</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

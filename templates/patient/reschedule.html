@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 500px;">
+    <h3>Reschedule Appointment</h3>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="date" name="date" class="form-control mb-3" value="{{ appointment.date }}" required>
+        <input type="time" name="time" class="form-control mb-3" value="{{ appointment.time }}" required>
+
+        <button class="btn btn-primary w-100">Update</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 500px;">
+    <h3 class="mb-4">Book Appointment</h3>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <select name="doctor" class="form-control mb-3" required>
+            <option value="">Select Doctor</option>
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">{{ doctor.user.username }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="date" name="date" class="form-control mb-3" required>
+        <input type="time" name="time" class="form-control mb-3" required>
+
+        <button class="btn btn-primary w-100">Book Appointment</button>
+    </form>
+</div>
+
+{% endblock %}

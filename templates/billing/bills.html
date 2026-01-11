@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Billing Statements</h2>
+
+    {% if bills %}
+        <div class="row">
+            {% for bill in bills %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Bill #{{ bill.id }}</h5>
+
+                            <p class="card-text">
+                                <strong>Amount:</strong> ₹{{ bill.amount }} <br>
+                                <strong>Status:</strong>
+                                {% if bill.status == 'Paid' %}
+                                    <span class="badge bg-success">Paid</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% endif %}
+                            </p>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="{% url 'bill_detail' bill.id %}"
+                                   class="btn btn-outline-primary btn-sm">
+                                   View Details
+                                </a>
+
+                                {% if bill.status == 'Pending' %}
+                                    <a href="{% url 'stripe_pay' bill.id %}"
+                                       class="btn btn-success btn-sm">
+                                       Pay Now
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="card-footer text-muted small">
+                            {{ bill.created_at|date:"M d, Y" }}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No bills available.</p>
+    {% endif %}
+
+    <a href="{% url 'patient_dashboard' %}" class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}

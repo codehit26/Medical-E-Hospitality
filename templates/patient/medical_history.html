@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h3>Medical History</h3>
+
+    <h5 class="mt-4">Appointments</h5>
+    <ul class="list-group">
+        {% for app in appointments %}
+        <li class="list-group-item">
+            {{ app.date }} - {{ app.doctor.user.username }} ({{ app.status }})
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h5 class="mt-4">Prescriptions</h5>
+    <ul class="list-group">
+        {% for p in prescriptions %}
+        <li class="list-group-item">
+            <strong>Medicines:</strong> {{ p.medicines }}<br>
+            <strong>Notes:</strong> {{ p.notes }}
+        </li>
+        {% empty %}
+        <li class="list-group-item">No prescriptions</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}
